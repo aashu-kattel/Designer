@@ -364,6 +364,127 @@ nav {
   font-weight: 400;
 }
 
+.tools {
+  --tl-text: #f5f5f5;
+  --tl-muted: #b5b5b5;
+  --tl-gold: #d4af37;
+
+  position: relative;
+  padding: 80px 0 40px;
+  text-align: center;
+}
+
+.tools h2 {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 24px;
+  padding: 0 24px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--tl-text);
+}
+
+.tools h2 em {
+  color: var(--tl-gold);
+  font-style: italic;
+}
+
+/* ---------- stage ---------- */
+.tools-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 760px;
+  margin: 0 auto;
+}
+
+/* ---------- floating items ---------- */
+.tools-item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: tools-float var(--t) ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.tools-item:hover { animation-play-state: paused; z-index: 3; }
+
+@keyframes tools-float {
+  0%, 100% { transform: translate3d(0, 0, 0)       rotate(-2deg); }
+  25%      { transform: translate3d(12px, -18px, 0) rotate(2deg); }
+  50%      { transform: translate3d(-8px, -32px, 0) rotate(-1deg); }
+  75%      { transform: translate3d(-14px, -14px, 0) rotate(3deg); }
+}
+
+.tools-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  border: 2px solid var(--c);
+  background: linear-gradient(145deg, #17171f, #0a0a0f);
+  color: var(--c);
+  font: 700 1.9rem/1 "Inter", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 14px var(--c);
+  box-shadow:
+    0 0 26px color-mix(in srgb, var(--c) 45%, transparent),
+    0 14px 30px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: tools-pulse 3.2s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.tools-item:hover .tools-icon {
+  transform: scale(1.18);
+  box-shadow:
+    0 0 48px var(--c),
+    0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+.tools-icon img {
+  width: 58%;
+  height: 58%;
+  object-fit: contain;
+}
+
+@keyframes tools-pulse {
+  0%, 100% { box-shadow: 0 0 18px color-mix(in srgb, var(--c) 30%, transparent), 0 14px 30px rgba(0,0,0,.55); }
+  50%      { box-shadow: 0 0 40px color-mix(in srgb, var(--c) 65%, transparent), 0 14px 30px rgba(0,0,0,.55); }
+}
+
+.tools-name {
+  font: 500 0.8rem "Inter", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--tl-muted);
+  white-space: nowrap;
+}
+
+/* ---------- mobile: wrap into a grid, still floating ---------- */
+@media (max-width: 720px) {
+  .tools-stage {
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 36px 24px;
+    padding: 24px 16px 40px;
+  }
+  .tools-item { position: relative; left: auto; top: auto; }
+  .tools-icon { width: 72px; height: 72px; font-size: 1.5rem; border-radius: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-item, .tools-icon { animation: none; }
+}
+
 /* Section Styling */
 section {
     position: relative;
@@ -1245,6 +1366,32 @@ body {
       <span class="footprints-pill" style="--i:9">LG <small>(CG Shipsikshya)</small></span>
       <span class="footprints-pill" style="--i:10">KMC <small>Bagbazar</small></span>
     </div>
+  </div>
+</section>
+
+<section class="tools" id="tools-i-work-with">
+  <h2>My <em>Universe</em></h2>
+
+  <div class="tools-stage">
+
+    <div class="tools-item" style="--x:6%;  --y:6%;  --c:#31a8ff; --t:7s;   --d:-1s"><span class="tools-icon">Ps</span></div>
+    <div class="tools-item" style="--x:28%; --y:10%; --c:#9999ff; --t:8s;   --d:-3s"><span class="tools-icon">Ae</span></div>
+    <div class="tools-item" style="--x:52%; --y:4%;  --c:#ff9a00; --t:6.5s; --d:-2s"><span class="tools-icon">Ai</span></div>
+    <div class="tools-item" style="--x:76%; --y:9%;  --c:#ea77ff; --t:7.5s; --d:-4s"><span class="tools-icon">Pr</span></div>
+
+    <div class="tools-item" style="--x:16%; --y:38%; --c:#ff7a00; --t:8.5s; --d:-5s"><span class="tools-icon"><img src="static/Blender_logo_no_text.svg.webp" alt="Blender"></span></div>
+    <div class="tools-item" style="--x:40%; --y:42%; --c:#ffd400; --t:7s;   --d:-2.5s"><span class="tools-icon"><img src="static/nuke-Photoroom.png" alt="Nuke"></span></div>
+    <div class="tools-item" style="--x:64%; --y:36%; --c:#de9b35; --t:9s;   --d:-6s"><span class="tools-icon"><img src="static/csgo-logo-png_seeklogo-340260.png" alt="Counter Strike"></span></div>
+    <div class="tools-item" style="--x:86%; --y:41%; --c:#5865f2; --t:6.8s; --d:-1.5s"><span class="tools-icon"><img src="static/discord-icon.svg" alt="Discord"></span></div>
+
+    <div class="tools-item" style="--x:6%;  --y:68%; --c:#2ee59d; --t:8s;   --d:-3.5s"><span class="tools-icon"><img src="static/reaper.png" alt="reaper"></span></div>
+    <div class="tools-item" style="--x:30%; --y:72%; --c:#ff5a2c; --t:7.2s; --d:-4.5s"><span class="tools-icon"><img src="static/14550969.webp" alt="burp suite"></span></div>
+    <div class="tools-item" style="--x:54%; --y:67%; --c:#1ed760; --t:9s;   --d:-2s"><span class="tools-icon"><img src="static/Spotify_logo_without_text.svg.webp" alt="spotify"></span></div>
+    <div class="tools-item" style="--x:78%; --y:71%; --c:#8bd450; --t:7.8s; --d:-5.5s"><span class="tools-icon"><img src="static/gta_sa.jpg" alt="GTA_SA"></span></div>
+    <div class="tools-item" style="--x:42%; --y:80%; --c:#4fc3f7; --t:8.2s; --d:-2.2s"><span class="tools-icon">Lr</span></div>
+    <div class="tools-item" style="--x:66%; --y:82%; --c:#1f9cf0; --t:7.4s; --d:-4.2s"><span class="tools-icon"><img src="static/Visual_Studio_Code_1.35_icon.svg.webp" alt="VS Code"></span></div>
+  </div>
+
   </div>
 </section>
     <!-- Work Glimpse Section -->
